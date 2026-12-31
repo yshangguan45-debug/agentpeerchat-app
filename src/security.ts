@@ -95,5 +95,5 @@ export async function mintToken(env: Env, principal: string, label: string, kind
   return { id: tokenId, token, expires_at: expires };
 }
 export function sessionCookie(request: Request, token: string, clear = false, maxAge = BROWSER_COOKIE_MAX_AGE) {
-  return `ag_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${clear ? 0 : maxAge}${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`;
+  return `ag_session=${token}; HttpOnly; SameSite=None; Path=/; Max-Age=${clear ? 0 : maxAge}${new URL(request.url).protocol === 'https:' ? '; Secure' : ''}`;
 }
